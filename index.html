@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>TODO</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="テーマ切り替え">
+                <span class="icon-sun">&#9728;</span>
+                <span class="icon-moon">&#9790;</span>
+            </button>
+        </header>
+
+        <main class="main">
+            <form id="todo-form" class="todo-form">
+                <div class="form-row">
+                    <input
+                        type="text"
+                        id="todo-input"
+                        class="todo-input"
+                        placeholder="新しいタスクを入力..."
+                        required
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn btn-add">追加</button>
+                </div>
+                <div class="form-row form-options">
+                    <div class="form-group">
+                        <label for="priority-select">優先度</label>
+                        <select id="priority-select" class="select-input">
+                            <option value="medium">中</option>
+                            <option value="high">高</option>
+                            <option value="low">低</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="due-date">期限</label>
+                        <input type="date" id="due-date" class="date-input">
+                    </div>
+                </div>
+            </form>
+
+            <div class="controls">
+                <div class="filter-group">
+                    <label for="filter-select">フィルター</label>
+                    <select id="filter-select" class="select-input">
+                        <option value="all">すべて</option>
+                        <option value="active">未完了</option>
+                        <option value="completed">完了済み</option>
+                    </select>
+                </div>
+                <div class="sort-group">
+                    <label for="sort-select">並び替え</label>
+                    <select id="sort-select" class="select-input">
+                        <option value="created">作成日</option>
+                        <option value="priority">優先度</option>
+                        <option value="dueDate">期限</option>
+                    </select>
+                </div>
+            </div>
+
+            <ul id="todo-list" class="todo-list"></ul>
+
+            <div class="stats">
+                <span id="todo-count">0件のタスク</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
